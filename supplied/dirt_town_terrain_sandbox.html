@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dirt Town - Interactive Terrain &amp; Hydrology Sandbox</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #1b1d20;
+      color: #f0f2f5;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { color: #ff8c24; margin: 0 0 6px 0; font-size: 1.4rem; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    button {
+      background: #2f343b;
+      color: #fff;
+      border: 1px solid #4a505a;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button.active { background: #e07a16; border-color: #ff9a3c; font-weight: bold; }
+    canvas {
+      border: 2px solid #4a505a;
+      background: #111;
+      cursor: crosshair;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #c0c6ce;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dirt Town — Deformable Dirt, Compaction &amp; Water Physics Sandbox</h1>
+  <div class="toolbar">
+    <button id="tool-dig" class="active" onclick="setTool('dig')">1. Excavator Dig</button>
+    <button id="tool-dump" onclick="setTool('dump')">2. Dump Dirt</button>
+    <button id="tool-dozer" onclick="setTool('dozer')">3. Dozer Push (Drag)</button>
+    <button id="tool-roller" onclick="setTool('roller')">4. Roller Compact</button>
+    <button id="tool-culvert" onclick="setTool('culvert')">5. Lay Creek Pipe (Culvert)</button>
+    <button id="tool-blast" onclick="setTool('blast')">6. Blast Quarry Rock</button>
+    <button onclick="terrain.generateValleyMap()">Reset Valley Map</button>
+  </div>
+
+  <canvas id="simCanvas" width="960" height="640"></canvas>
+  <div class="status" id="statusBar">Click or drag on the terrain to test digging, road compaction, water drainage, and culverts.</div>
+
+  <script src="dirt_town_terrain_physics.js"></script>
+  <script>
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const terrain = new DirtTownTerrainPhysics(120, 80, 8);
+    terrain.generateValleyMap();
+
+    let currentTool = 'dig';
+    let isMouseDown = false;
+    let lastMouse = { x: 0, y: 0 };
+
+    function setTool(t) {
+      currentTool = t;
+      document.querySelectorAll('.toolbar button').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('tool-' + t);
+      if (btn) btn.classList.add('active');
+    }
+
+    function applyTool(x, y, dx, dy) {
+      if (currentTool === 'dig') {
+        terrain.dig(x, y, 2.8, 1.2);
+      } else if (currentTool === 'dump') {
+        terrain.dump(x, y, 2.8, 1.5);
+      } else if (currentTool === 'dozer') {
+        terrain.dozerPush(x, y, dx || 1, dy || 0, 4.0);
+      } else if (currentTool === 'roller') {
+        terrain.compact(x, y, 3.0);
+      } else if (currentTool === 'culvert') {
+        terrain.placeCulvert(x, y);
+      } else if (currentTool === 'blast') {
+        terrain.blastRock(x, y, 5.5);
+      }
+    }
+
+    canvas.addEventListener('mousedown', e => {
+      isMouseDown = true;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      lastMouse = { x, y };
+      applyTool(x, y, 1, 0);
+    });
+
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const state = terrain.getSurfaceStateAt(x, y);
+      document.getElementById('statusBar').textContent =
+        `Bucket Load: ${terrain.bucketLoad.toFixed(1)}/${terrain.maxBucketLoad}t | ` +
+        `Elevation: ${state.groundHeight.toFixed(2)}m | Water: ${state.waterDepth.toFixed(2)}m | ` +
+        `Compaction: ${Math.round(state.compaction * 100)}% | Surface: ${state.isMud ? 'MUD (Low Traction)' : 'Soil/Road'}`;
+
+      if (isMouseDown) {
+        applyTool(x, y, x - lastMouse.x, y - lastMouse.y);
+      }
+      lastMouse = { x, y };
+    });
+
+    window.addEventListener('mouseup', () => { isMouseDown = false; });
+
+    function render() {
+      terrain.step(0.016);
+
+      const cs = terrain.cellSize;
+      for (let y = 0; y < terrain.rows; y++) {
+        for (let x = 0; x < terrain.cols; x++) {
+          const i = terrain.idx(x, y);
+          const h = terrain.getGroundHeight(x, y);
+          const comp = terrain.compaction[i];
+          const water = terrain.water[i];
+
+          // Base soil color shaded by elevation & compaction
+          const shade = Math.max(40, Math.min(220, Math.floor(85 + h * 11)));
+          let r = Math.floor(shade * (1.05 - comp * 0.25));
+          let g = Math.floor(shade * (0.78 - comp * 0.1));
+          let b = Math.floor(shade * (0.48 + comp * 0.35));
+
+          // Exposed quarry rock tint
+          if (terrain.dirt[i] < 0.35 && terrain.rock[i] > 0.5) {
+            r = shade; g = shade; b = Math.min(255, shade + 12);
+          }
+
+          // Water & swamp mud overlay
+          if (water > 0.08) {
+            const alpha = Math.min(0.85, water * 0.55);
+            r = Math.floor(r * (1 - alpha) + 30 * alpha);
+            g = Math.floor(g * (1 - alpha) + 115 * alpha);
+            b = Math.floor(b * (1 - alpha) + 190 * alpha);
+          }
+
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fillRect(x * cs, y * cs, cs, cs);
+
+          // Draw installed creek pipe (culvert) marker
+          if (terrain.culverts[i]) {
+            ctx.fillStyle = '#d0d7de';
+            ctx.fillRect(x * cs + 2, y * cs + 2, cs - 4, cs - 4);
+          }
+        }
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', '**.log']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build game and run regression tests
+        run: |
+          npm ci --no-audit --no-fund
+          bash ci-test.sh
+      - name: Check Android SDK
+        run: |
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" || ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-35"
+          fi
+      - name: Package and verify APK
+        env:
+          KEY: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          export TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          export PLATFORM="$ANDROID_HOME/platforms/android-35/android.jar"
+          export KEYSTORE="$RUNNER_TEMP/terrahaul-test.jks"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          if [[ -n "$KEY" ]]; then
+            umask 077
+            printf '%s' "$KEY" | base64 --decode > "$KEYSTORE"
+            test -s "$KEYSTORE"
+          else
+            echo "::notice::Building standalone preview with a temporary key. This cannot update the original app."
+            sed -i 's/package="in.terrahaul.pinecut4"/package="in.terrahaul.pinecut4.preview"/;s/android:name=".Game"/android:name="in.terrahaul.pinecut4.Game"/;s/TerraHaul 11.1/TerraHaul 11.1 Preview/' android/AndroidManifest.xml
+          fi
+          unset KEY
+          bash android/verify.sh
+          if grep -q 'pinecut4.preview' android/AndroidManifest.xml; then
+            mv TerraHaul-11.1.apk TerraHaul-11.1-preview.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TerraHaul-11.1-Android
+          path: TerraHaul-11.1*.apk
+          if-no-files-found: error
+          retention-days: 7

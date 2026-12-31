@@ -1,0 +1,1110 @@
+﻿Source,Section,Requirement or reference,Status,Coverage or gap
+Consolidated specification,0,"You are a professional game development team specializing in advanced vehicle simulation, heavy machinery, procedural terrain, mobile graphics, mechanical animation and open-world game development.",Constraint or delivery,See Integration.md
+Consolidated specification,0,Continue developing the latest existing TerraHaul project.,Constraint or delivery,See Integration.md
+Consolidated specification,0,This is the consolidated development specification for the entire game.,Constraint or delivery,See Integration.md
+Consolidated specification,0,"Read all attached files, the complete PDF and the mobile gameplay screenshot before modifying the source code.",Constraint or delivery,See Integration.md
+Consolidated specification,0,Do not discard the existing game.,Constraint or delivery,See Integration.md
+Consolidated specification,0,Develop an original premium mobile construction and earthmoving simulator using the supplied source files and reference mechanics.,Constraint or delivery,See Integration.md
+Consolidated specification,0,"Preserve all working features, progress, vehicles, controls and terrain modifications.",Constraint or delivery,See Integration.md
+Consolidated specification,0,PROJECT REQUIREMENTS,Constraint or delivery,See Integration.md
+Consolidated specification,0,Game: TerraHaul,Constraint or delivery,See Integration.md
+Consolidated specification,0,Platform: Android mobile,Constraint or delivery,See Integration.md
+Consolidated specification,0,Secondary platform: PC browser,Constraint or delivery,See Integration.md
+Consolidated specification,0,Orientation: Landscape,Constraint or delivery,See Integration.md
+Consolidated specification,0,"World target: 1,000 × 1,000 kilometres",Constraint or delivery,See Integration.md
+Consolidated specification,0,Maximum installation size: 3 GB,Constraint or delivery,See Integration.md
+Consolidated specification,0,Development budget: ₹0,Constraint or delivery,See Integration.md
+Consolidated specification,0,Gameplay: Offline single-player,Constraint or delivery,See Integration.md
+Consolidated specification,0,Future multiplayer: 4–8 players,Constraint or delivery,See Integration.md
+Consolidated specification,0,Performance target: Stable 30–60 FPS,Constraint or delivery,See Integration.md
+Consolidated specification,0,Reference mobile: Realme 12+ 5G,Constraint or delivery,See Integration.md
+Consolidated specification,0,"Support low-end, mid-range and flagship Android devices.",Constraint or delivery,See Integration.md
+Consolidated specification,0,My laptop is an HP EliteBook 2540p.,Constraint or delivery,See Integration.md
+Consolidated specification,0,"Perform development, compilation, asset processing and available testing within your cloud environment.",Constraint or delivery,See Integration.md
+Consolidated specification,0,Do not require me to install heavy local development software.,Constraint or delivery,See Integration.md
+Consolidated specification,1,1. SOURCE FILE INTEGRATION,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Read and inspect all six supplied JavaScript and HTML files.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,FILE 1 — dirt_town_vehicles.js,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Contains:,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,DIRT_TOWN_CATALOG,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,DirtTownVehicle,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Vehicle specifications,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Attachment definitions,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Material pricing,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Traction calculations,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Hydraulic controls,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Vehicle movement,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Terrain interaction,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Audio synchronization,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,FILE 2 — dirt_town_complete_demo.html,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,"Use this to understand how the vehicle, terrain and audio systems interact.",Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,FILE 3 — dirt_town_terrain_physics.js,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Contains:,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Terrain deformation,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Digging,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Dumping,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Bulldozer pushing,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Soil compaction,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Soil settling,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Water simulation,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Culverts,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Surface traction,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,FILE 4 — dirt_town_terrain_sandbox.html,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Use as an interactive reference for terrain behaviour.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,FILE 5 — dirt_town_audio(1).js,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,"Contains procedural Web Audio machinery sounds, continuous engine simulation and 26 event-based sound effects.",Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,FILE 6 — dirt_town_soundboard(1).html,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Use for sound testing and event mapping.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,IMPORTANT INTEGRATION RULES:,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,The supplied demonstrations use simplified 2D canvas rendering.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Our existing game is a 3D mobile simulator.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Adapt the supplied simulation logic into the existing 3D architecture.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Do not replace the existing 3D game with the supplied 2D demonstrations.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Do not integrate demo interfaces into normal gameplay.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Do not run multiple conflicting physics engines or rendering loops.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Create a unified architecture containing:,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,VehicleManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,VehiclePhysics,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,HydraulicSystem,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,AttachmentManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,TerrainManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,SoilSimulation,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,ParticleManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,WaterSimulation,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,ChunkManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,AudioManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,InputManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,CameraManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,SaveManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,MissionManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,GraphicsManager,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Use consistent real-world measurement units.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Correct filename references and module imports.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,1,Maintain offline compatibility.,Partial section,Six references mapped. One game loop. Water and career subsystems incomplete.
+Consolidated specification,2,2. CORRECT SUPPLIED VEHICLE CODE,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,The supplied vehicle code is a starting point.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Its simplified movement and rendering must be upgraded for realistic 3D simulation.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,SPECIFIC CORRECTIONS:,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Convert 2D X/Y coordinates into 3D X/Z horizontal coordinates.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Use Y for elevation.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Convert demonstration dimensions into calibrated metres.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Convert speed and acceleration into consistent physical units.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Replace direct angle-based steering with appropriate steering mechanics.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Replace direct position movement where it prevents realistic physics.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Remove demonstration map boundaries.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Replace rectangular canvas rendering with detailed 3D machinery.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Replace simplified tool reach calculations with actual 3D articulation.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Replace shared terrain bucketLoad with individual vehicle cargo.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Preserve cargo when changing vehicles.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Prevent attachment changes from silently deleting cargo.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Replace vehicle recreation during switching with persistent vehicle instances.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Replace the demonstration's fixed $40 cargo payment with material-specific pricing.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Correct partial dumping and material conservation.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Prevent automatic digging when the bucket is above the ground.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Prevent soil interaction when the blade is raised.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Preserve the existing excavator's 1.2 m³ capacity unless recalibrated using actual geometry.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,2,Do not assume the supplied demonstration values represent real machinery specifications.,Partial section,SI simulation and individual cargo. Price estimate only.
+Consolidated specification,3,3. CRITICAL VEHICLE GROUND FIX,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Current vehicles sometimes become half buried in the ground.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Implement:,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Independent wheel collision.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Multiple terrain contact samples.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Correct wheel radius.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Suspension compression.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Suspension extension.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Chassis collision.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Underbody protection.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Axle articulation.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Terrain-aware vehicle placement.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Continuous collision detection where necessary.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Ground clearance.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Stable collision updates.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Do not calculate vehicle elevation using only the centre of the vehicle.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Each wheel must respond to the actual surface beneath it.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,"When one wheel climbs a rock, the suspension and chassis must react naturally.",Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,"When entering a trench, the front wheels must descend before the rear wheels.",Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,"When driving over freshly deposited soil, all physical contact points must update.",Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Prevent:,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Half-buried vehicles.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Floating tyres.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Underground cabins.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Sudden teleportation.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Vehicles falling through terrain.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Missing collision during chunk loading.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Incorrect vehicle spawning.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,3,Allow realistic limited sinking into soft mud according to surface strength and machine weight.,Partial section,Eight vehicle sampling fixtures pass. Extreme geometry unverified.
+Consolidated specification,4,4. COMPLETE VEHICLE DYNAMICS,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Vehicles currently feel excessively lightweight and artificial.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Implement:,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Machine-specific mass.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Centre of gravity.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Rotational inertia.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Engine torque curves.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Gear ratios.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Transmission.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Drivetrain resistance.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Progressive acceleration.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Engine braking.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Progressive braking.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Weight transfer.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Suspension damping.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Wheel torque.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Tyre friction.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Differential behaviour.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Wheel slip.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Rolling resistance.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Hydraulic resistance.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Cargo-dependent handling.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Tipping and rollover.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Momentum.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Gravity.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Use a fixed physics timestep with graphical interpolation.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,Machines must feel heavy and mechanically responsive.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,No instant direction changes.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,No excessive sliding.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,4,No weightless movement.,Partial section,"Surface grip, cargo and hydraulic response. Simplified suspension and drivetrain."
+Consolidated specification,5,5. REALISTIC STEERING,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Conventional trucks and pickups:,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Rigid chassis.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Front-wheel steering.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Ackermann geometry.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Different inner and outer wheel angles.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Real turning radius.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Speed-sensitive steering.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Steering return.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Correct tyre rotation.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Wheel loaders:,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Separate rigid front and rear chassis.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Genuine central articulation joint.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Working hydraulic steering cylinders.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Correct articulation limits.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Oscillating axle.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,No mesh bending.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Articulated haulers:,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Functional steering hinge.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Separate rear chassis.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Correct rear wheel following.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Loaded steering resistance.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Excavators and bulldozers:,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Independent track movement.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Differential steering.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Pivot turning.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Counter-rotating tracks.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Track-ground resistance.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Working track links.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Motor graders:,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Front wheel steering.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Mechanical articulation where appropriate.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Dirt bikes:,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Lean-based steering.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Rider weight transfer.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Front wheel steering.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Suspension.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,Wheelies and landing physics.,Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,5,"Every tyre, rim and track must move according to actual mechanical movement.",Partial section,"Ackermann, articulation and differential track steering. No full rigid chassis solver."
+Consolidated specification,6,6. COMPLETE EXCAVATOR REBUILD,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Inspect the attached mobile screenshot carefully.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,The excavator currently has an unrealistic rectangular boom and a shallow bucket resembling a loader bucket.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Rebuild its geometry and mechanical system.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,BODY:,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Rounded counterweight.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Detailed engine housing.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Operator cabin.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Ventilation.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Cabin windows.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Mirrors.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Exhaust.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Handrails.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Access steps.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Slew bearing.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Tracked undercarriage.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Detailed track rollers.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Drive sprockets.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,BOOM:,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Curved reinforced steel geometry.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Variable thickness.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Structural reinforcement.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Weld seams.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Hydraulic mounting points.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Twin boom cylinders where appropriate.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Hydraulic hoses.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,DIPPER ARM:,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Correct proportions.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Working stick cylinder.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Reinforced steel plates.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Pivot joints.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Connecting links.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,BUCKET:,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Replace the rectangular shallow bucket completely.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Create a genuine deep excavator digging bucket.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Curved steel shell.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Concave internal cavity.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Rounded rear profile.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Thick cutting edge.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Five pointed digging teeth.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Tooth adapters.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Reinforced side walls.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Wear strips.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Side cutters.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Mounting ears.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Pivot pins.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Bucket linkage.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Scratched interior steel.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,The bucket must curl toward the excavator during normal digging.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Use smooth custom geometry with real thickness.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Do not reuse the loader bucket.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,HYDRAULIC MECHANISM:,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Undercarriage,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,→ Rotating upper structure,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,→ Boom,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,→ Dipper arm,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,→ Bucket linkage,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,→ Bucket,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,Calculate cylinder positions using actual mechanical endpoints.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,No floating pistons.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,No disconnected rods.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,No stretching hydraulic components.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,6,No bucket rotating around the wrong pivot.,Partial section,"Rebuilt boom, stick, teeth and joints. Visual and mechanical approximations remain."
+Consolidated specification,7,7. REAL DIGGING AND BUCKET FILLING,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Implement a physically meaningful excavation cycle.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Extend stick.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Lower boom.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Contact terrain with bucket teeth.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Pull stick inward.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Curl bucket.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Collect displaced soil.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Raise boom.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Swing upper body.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Position above destination.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Uncurl bucket.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Release material.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,"Calculate soil collection from actual cutting-edge movement, contact depth, bucket angle, hydraulic power and soil hardness.",Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Generate a soil mesh inside the real bucket cavity.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,EMPTY:,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,No visible material.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,25%:,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Shallow irregular soil layer.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,50%:,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Half-filled cavity.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,100%:,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Naturally heaped material.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,DUMPING:,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Progressive material release through the opening.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Never use a giant spherical soil representation.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,7,Prevent material passing through bucket walls or hanging beneath the bucket.,Partial section,"Rendered load, swept cut and timed dumping. No bucket wall solver."
+Consolidated specification,8,8. ADVANCED TERRAIN PHYSICS,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Integrate and improve the supplied DirtTownTerrainPhysics implementation.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Adapt:,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,dig(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,dump(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,dozerPush(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,compact(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,blastRock(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,placeCulvert(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,step(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,_simulateSoilSlumping(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,_simulateWaterFlow(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,getSurfaceStateAt(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,getGroundHeight(),Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Maintain terrain data for:,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Bedrock.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Breakable rock.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Loose soil.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Soil mass.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Density.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Compaction.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Moisture.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Material type.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Surface elevation.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Water depth.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Drainage infrastructure.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Calculate actual material volume using cell area and height.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Conserve soil mass.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Allow occupied volume to decrease through compaction.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Use continuous swept contact along the entire blade width.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Prevent soil passing through machinery.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,Allow natural spilling around blade edges.,Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,8,"Update terrain geometry, normals and collision after every deformation.",Partial section,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Consolidated specification,9,9. GRANULAR DIRT PARTICLES,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Implement satisfying granular earthmoving behaviour.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,DIGGING:,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Bucket teeth separate soil.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Small clumps break away.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Loose particles fall from the cutting edge.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Pebbles roll into the excavation.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Fresh soil becomes visible.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,BULLDOZING:,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Soil accumulates against the blade.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Dirt rolls forward.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Piles increase in size.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Material spills around edges.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Resistance increases.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Tracks slip under excessive load.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,CARRYING:,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Soil remains inside the bucket.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Small fragments settle.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Material responds to bucket orientation.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,DUMPING:,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Soil slides down the bucket interior.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Clumps fall naturally.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Fine dirt follows.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Material collides with the truck bed or ground.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Natural piles form.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Dust appears on dry terrain.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Splashes appear on wet terrain.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,PARTICLES:,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Fine dust.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Dirt grains.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Large soil clumps.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Clay fragments.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Gravel.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Stones.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Sand.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Mud droplets.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Snow spray.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,"Use a hybrid simulation with persistent terrain, localized physical clumps and instanced visual particles.",Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Use particle pooling.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Prevent material duplication when particles settle.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,9,Scale visual particle quantity according to hardware capabilities.,Partial section,Pooled visuals and bulk simulation. No grain contact solver.
+Consolidated specification,10,10. INTEGRATE SUPPLIED AUDIO ENGINE,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Integrate DirtTownAudioEngine into the existing game.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Use:,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,init(),Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,startEngine(),Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,updateEngine(),Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,stopEngine(),Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,setMasterVolume(),Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,play(),Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Integrate all 26 supplied sound effects.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,01. hydraulic_hiss,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,02. attachment_lock,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,03. air_brake,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,04. track_clank,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,05. dirt_scoop,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,06. blade_scrape,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,07. mud_squelch,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,08. roller_thud,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,09. gravel_dump,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,10. boulder_clang,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,11. hydraulic_breaker,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,12. rock_drill,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,13. crusher_crunch,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,14. blast_beep,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,15. explosion,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,16. tree_fall,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,17. water_splash,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,18. wiper_squeak,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,19. footstep_dirt,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,20. footstep_metal,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,21. tow_chain,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,22. coffee_sip,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,23. payout,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,24. shop_buy,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,25. grade_stick,QA dispatch only,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,26. achievement,Event wired,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Connect sounds to actual gameplay events.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,"Use actual normalized RPM, engine load, hydraulic movement and terrain contact.",Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Add:,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Unique engine audio per vehicle.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Distance attenuation.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Directional sound.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Automatic reverse alarms.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Smooth engine transitions.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Interior sound filtering.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Event cooldowns.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Voice limits.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Individual volume sliders.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Stop timers and engine loops when appropriate.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Prevent duplicated sound effects.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Preserve superior existing audio.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,10,Resume audio correctly after app switching.,Partial section,26 dispatched. See event coverage in Integration.md.
+Consolidated specification,11,11. PROFESSIONAL MOBILE CONTROLS,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Redesign the current oversized mobile interface.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,EXCAVATOR WORK MODE:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,LEFT JOYSTICK:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Forward — Extend stick,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Backward — Retract stick,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Left — Swing left,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Right — Swing right,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,RIGHT JOYSTICK:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Forward — Lower boom,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Backward — Raise boom,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Left — Curl bucket,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Right — Open bucket,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Allow smooth simultaneous diagonal inputs.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,EXCAVATOR TRAVEL MODE:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Independent left track.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Independent right track.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Forward and reverse.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Pivot steering.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Parking brake.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Travel speed selection.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Remove unnecessary driving pedals from work mode.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,OTHER VEHICLES:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Virtual joystick.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Arrow steering.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Rotating steering wheel.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Tilt steering.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Progressive accelerator.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Progressive brake.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Automatic transmission.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Manual transmission.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Low range.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Differential lock.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Precision mode.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,CUSTOMIZATION:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Adjustable control size.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Repositionable buttons.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Adjustable transparency.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Floating joystick.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Sensitivity.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Dead zone.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Hydraulic speed.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Hydraulic force.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Input smoothing.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Left-handed layout.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Saved control profiles.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,SECONDARY FUNCTIONS:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Use a collapsible radial menu containing:,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Engine ignition.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Lights.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Horn.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Warning beacon.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Attachments.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Vehicle switching.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Recovery.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Camera.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Hydraulic lock.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Auto-leveling.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,11,Support simultaneous multi-touch without input conflicts.,Partial section,Work and travel inputs tested. Floating pads and multiple profiles pending.
+Consolidated specification,12,12. HUD AND CAMERA REDESIGN,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Create a premium industrial interface.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,"Use charcoal panels, yellow indicators, original vector icons and compact instrument displays.",Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Reduce unnecessary screen coverage.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,TOP LEFT:,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Mission name and compact progress bar.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,TOP RIGHT:,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,"Pause, camera, fleet and quick menu.",Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,BOTTOM CENTRE:,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,"Speed, RPM, gear, bucket capacity and hydraulic load.",Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,CAMERAS:,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Rear three-quarter working camera.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Excavator side camera.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Bucket close-up.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Cabin camera.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Overhead precision camera.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Free orbit.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Cinematic camera.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Rear-view camera.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,Photo mode.,Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,"The default excavator camera should clearly show the entire boom, bucket teeth and digging location.",Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,12,"Add camera collision prevention, smooth movement, pinch zoom and optional tool tracking.",Partial section,"Radial shortcut, HUD and camera views. No full photo editor."
+Consolidated specification,13,13. COMPLETE GRAPHICS OVERHAUL,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,"The current graphics appear dull, flat, blurry and excessively low-poly.",Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Upgrade actual asset quality and rendering.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,RENDERING:,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Physically based materials.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Linear rendering.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Correct sRGB output.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Filmic tone mapping.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Environment reflections.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Natural sunlight.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Soft directional shadows.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Contact shadows.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Ambient occlusion.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Atmospheric perspective.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,High-quality anti-aliasing.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Subtle bloom.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Detailed surface normals.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,TEXTURES:,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Albedo.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Normal maps.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Roughness.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Metallic.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Ambient occlusion.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Height details.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Triplanar mapping.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Macro variation.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Detail normals.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Terrain splat maps.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Use optimized 1K and 2K textures.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Optional 4K textures for suitable devices.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Use original or properly licensed assets.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,MACHINERY:,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Industrial paint.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Chrome hydraulics.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Rubber tyres.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Detailed metal surfaces.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Scratched cutting edges.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Exposed steel.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Dirt buildup.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Grease.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Weld seams.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Bolts.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Working lights.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Glass reflections.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,ENVIRONMENT:,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Detailed tree trunks.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Natural branches.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Layered foliage.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Realistic grass.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Bushes.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Flowers.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Fallen branches.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Irregular rocks.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Mountain cliffs.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Natural erosion.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Moving clouds.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Wind animation.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,13,Remove repetitive triangular trees and simplistic block geometry.,Partial section,Procedural materials and vegetation. Bespoke art and mobile tuning pending.
+Consolidated specification,14,14. PROFESSIONAL COLOR GRADING,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,"Create a bright, premium, naturally cinematic appearance.",Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,The screenshot currently has excessive dusty brown tones and weak visual contrast.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Target:,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Rich industrial yellow machinery.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Natural greens.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Detailed brown earth.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Cool ambient skylight.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Slightly warm sunlight.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Clear blue sky.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Deep but readable shadows.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Realistic metallic highlights.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Initial tuning targets:,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Exposure: +0.10 to +0.25 EV,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Contrast: +8% to +15%,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Saturation: +3% to +8%,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Vibrance: +5% to +12%,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Highlights: Controlled,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Shadow tint: Slightly cool,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Sunlight tint: Slightly warm,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Bloom: Very subtle,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Adjust according to actual rendered results.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,"Avoid heavy orange filters, dark shadows, overexposure and excessive saturation.",Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Include selectable profiles:,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Natural,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Cinematic,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Bright,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Performance,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,14,Use Natural as default.,Partial section,Four selectable display profiles. Device color calibration pending.
+Consolidated specification,15,15. MASSIVE CHUNK-BASED OPEN WORLD,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,"Target a continuous playable world measuring approximately 1,000 × 1,000 kilometres.",Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,"Implement nearby chunk loading using the general streaming principle used by Minecraft, while retaining realistic smooth terrain.",Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Use:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Deterministic procedural generation.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Seed-based world generation.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,128 × 128 metre base chunks as an initial tuning value.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Floating-origin coordinates.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Background workers.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Asynchronous generation.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Predictive loading.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Chunk caching.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Hierarchical LOD.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Persistent terrain edits.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Resource pooling.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Memory budgets.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,INITIAL DETAIL REGIONS:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,0–60 metres:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,"Full terrain physics, machinery simulation and dirt particles.",Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,60–250 metres:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Detailed environment and nearby collisions.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,"250–1,000 metres:",Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Simplified terrain and vegetation.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,1–5 kilometres:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,"Distant forests, buildings and mountains.",Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Beyond 5 kilometres:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Lightweight horizon scenery.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Adapt distances according to hardware.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,ANTI-CRASH REQUIREMENTS:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Never unload terrain supporting active machinery.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Prepare collision before allowing vehicle entry.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Preload terrain in the direction of travel.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Limit generation work per frame.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Prevent missing terrain.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Prevent seams between chunks.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Avoid simultaneous heavy GPU uploads.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Release unused GPU memory.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Keep replacement terrain ready before removing existing terrain.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Save modified regions before unloading.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Prevent black-frame flashing.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Handle WebGL context recovery.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Persist:,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Excavations.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Roads.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Soil piles.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Compaction.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Removed vegetation.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Bridges.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Drainage.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Water changes.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Buildings.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Vehicles and cargo.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Use IndexedDB or appropriate platform storage for large saves.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Do not generate the entire world simultaneously.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,15,Do not fake map distances.,Partial section,"Moving local grid, floating origin and 20 destinations. World is procedural."
+Consolidated specification,16,16. COMPLETE BIOME SYSTEM,Partial section,Biome themes only.
+Consolidated specification,16,Create geographically connected environments.,Partial section,Biome themes only.
+Consolidated specification,16,01. Temperate forests,Partial section,Biome themes only.
+Consolidated specification,16,02. Tropical rainforests,Partial section,Biome themes only.
+Consolidated specification,16,03. Desert dunes,Partial section,Biome themes only.
+Consolidated specification,16,04. Snowy mountains,Partial section,Biome themes only.
+Consolidated specification,16,05. Swamps,Partial section,Biome themes only.
+Consolidated specification,16,06. Coastal beaches,Partial section,Biome themes only.
+Consolidated specification,16,07. Rocky canyons,Partial section,Biome themes only.
+Consolidated specification,16,08. Grasslands,Partial section,Biome themes only.
+Consolidated specification,16,09. Mountain highlands,Partial section,Biome themes only.
+Consolidated specification,16,10. Volcanic regions,Partial section,Biome themes only.
+Consolidated specification,16,11. Savanna,Partial section,Biome themes only.
+Consolidated specification,16,12. Tundra,Partial section,Biome themes only.
+Consolidated specification,16,13. Industrial towns,Partial section,Biome themes only.
+Consolidated specification,16,14. Mining regions,Partial section,Biome themes only.
+Consolidated specification,16,15. River valleys,Partial section,Biome themes only.
+Consolidated specification,16,16. Agricultural countryside,Partial section,Biome themes only.
+Consolidated specification,16,17. Rocky islands,Partial section,Biome themes only.
+Consolidated specification,16,18. Rural settlements,Partial section,Biome themes only.
+Consolidated specification,16,19. Alpine forests,Partial section,Biome themes only.
+Consolidated specification,16,20. Dry badlands,Partial section,Biome themes only.
+Consolidated specification,16,"Each requires appropriate soil, vegetation, elevation, weather, textures, resources, roads and construction contracts.",Partial section,Biome themes only.
+Consolidated specification,16,"Use natural transitions based on temperature, elevation, rainfall and moisture.",Partial section,Biome themes only.
+Consolidated specification,17,17. COMPLETE VEHICLE FLEET,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Implement all vehicle categories from the uploaded vehicle catalog and PDF.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,01. Crawler dozer,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,02. Excavator,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,03. Large wheel loader,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,04. Articulated hauler,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,05. Single drum roller,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,06. Pickup truck,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,07. Dirt bike,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,08. Hooklift truck,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,09. Wheeled crusher,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,10. Screener,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,11. Track feeder,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,12. Forward operating station,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,ADDITIONAL EQUIPMENT:,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,13. Snow groomer,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,14. Snowmobile,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,15. Motor grader,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,16. Skid steer,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,17. Recovery truck,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,18. Fuel tanker,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,19. Water tanker,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,20. Mobile crane,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,21. Logging truck,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,22. Concrete mixer,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,23. Backhoe loader,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,24. Compact excavator,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,25. Mining haul truck,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,26. Farm tractor,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,27. Forklift,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,28. Telehandler,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,29. Track loader,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,30. Heavy transport tractor,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,TRAILERS:,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Semi-trailer.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Pin-hitch trailer.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Low-bed trailer.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Bulk trailer.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Hooklift containers.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Support 20 deployed machines and trailers per working site.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Allow duplicate machines.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Keep parked machinery physically present.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,"Save individual position, engine state, attachments, cargo and hydraulic angles.",Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,17,Allow free dirt bike delivery and recovery outside the standard fleet limit.,Partial section,Eight driveable units. Catalog includes unbuilt equipment.
+Consolidated specification,18,18. ATTACHMENTS AND FIELD TOOLS,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Integrate all seven uploaded attachment definitions.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Standard bucket.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Planing bucket.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Rock bucket.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Large bucket.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Hydraulic breaker.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Rock claw.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Tiltrotator.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Additional equipment:,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Pallet forks.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Log forks.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Snowplow.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Rear ripper.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Sweeper.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Compaction plate.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Grade sticks.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Tow chains.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Ground anchors.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Recovery winches.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Connected culverts.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Rock anchor drill.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Fictional in-game demolition charges.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,Each attachment must have functional mechanical behaviour.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,The grapple must physically grip objects.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,The tiltrotator must act as a rotating and tilting coupler.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,The breaker must interact with suitable rock.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,18,The dozer must support grade-stick assisted leveling.,Partial section,"Six bucket selections and existing blade, ripper and winch."
+Consolidated specification,19,"19. WATER, WEATHER AND SEASONS",Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Implement terrain-aware water flow.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Rivers.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Lakes.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Puddles.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Flooding.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Ditches.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Connected culverts.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Surface drainage.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Soil saturation.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Mud formation.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Water displacement.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Embankments.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Temporary dams.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Prevent water loss at chunk boundaries.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,WEATHER:,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Sunny weather.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Rain.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Thunderstorms.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Fog.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Snowfall.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Dust storms.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Moving clouds.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Wind.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,SEASONS:,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Spring.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Summer.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Autumn.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,Winter.,Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,19,"Add day and night cycles, working headlights, windshield wipers, snow accumulation and weather-dependent grip.",Partial section,"Weather visuals, surface wetness and slumping only."
+Consolidated specification,20,20. MINING AND ECONOMY,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Use the seven supplied material prices.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Azurite: $600 per ton,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Quartz: $550 per ton,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Ironstone: $200 per ton,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Rock: $50 per ton,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Gravel: $40 per ton,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Sand: $30 per ton,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Dirt and clay: $10 per ton,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Implement:,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Mineral deposits.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Quarry excavation.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Crushing.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Screening.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Conveyor belts.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Material feeding.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Storage.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Transportation.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Load-out hoppers.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Weight measurement.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Automatic payment.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Retain the supplied vehicle price and delivery fee catalog as starting economy data.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,"Allow delivery fees between $200 and $1,000 where applicable.",Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,20,Prevent material duplication and repeated payments.,Partial section,Material estimates only. No sales or mining chain.
+Consolidated specification,21,21. ON-FOOT AND ENVIRONMENT INTERACTION,Pending,On-foot gameplay pending.
+Consolidated specification,21,Add:,Pending,On-foot gameplay pending.
+Consolidated specification,21,Vehicle entry and exit.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Walking.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Running.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Jumping.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Crouching.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Tree climbing.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Tool placement.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Connecting attachments.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Connecting trailers.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Installing drainage pipes.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Sitting.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Drinking coffee.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Seasonal clothing.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Character customization.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Allow:,Pending,On-foot gameplay pending.
+Consolidated specification,21,Tree felling.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Stump removal.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Logging.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Moving boulders.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Forest clearing.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Rock breaking.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Road construction.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Bridge construction.,Pending,On-foot gameplay pending.
+Consolidated specification,21,Persist environmental modifications.,Pending,On-foot gameplay pending.
+Consolidated specification,22,22. FACILITIES AND MISSIONS,Partial section,Pine Cut mission only.
+Consolidated specification,22,Create:,Partial section,Pine Cut mission only.
+Consolidated specification,22,Headquarters.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Dealership.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Interactive garage.,Partial section,Pine Cut mission only.
+Consolidated specification,22,RGB paint customization.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Repair workshops.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Fuel stations.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Rental centres.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Storage yards.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Processing plants.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Mobile operating bases.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Hidden abandoned vehicles.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Recoverable attachments.,Partial section,Pine Cut mission only.
+Consolidated specification,22,Implement all eight reference contract categories:,Partial section,Pine Cut mission only.
+Consolidated specification,22,1. Recover a submerged excavator.,Partial section,Pine Cut mission only.
+Consolidated specification,22,2. Drain wetlands.,Partial section,Pine Cut mission only.
+Consolidated specification,22,3. Construct a canyon crossing ramp.,Partial section,Pine Cut mission only.
+Consolidated specification,22,4. Complete a rock crushing quota.,Partial section,Pine Cut mission only.
+Consolidated specification,22,5. Deliver bulk sand.,Partial section,Pine Cut mission only.
+Consolidated specification,22,6. Mine ironstone and azurite.,Partial section,Pine Cut mission only.
+Consolidated specification,22,7. Process quartz.,Partial section,Pine Cut mission only.
+Consolidated specification,22,8. Transport a giant boulder uphill.,Partial section,Pine Cut mission only.
+Consolidated specification,22,"Add original road building, recovery, forestry, mining and transportation contracts.",Partial section,Pine Cut mission only.
+Consolidated specification,22,Verify objectives through actual gameplay measurements.,Partial section,Pine Cut mission only.
+Consolidated specification,23,23. ACHIEVEMENTS AND ADDITIONAL SYSTEMS,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Implement all 18 achievement conditions in the uploaded PDF using original titles and icons.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Include:,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Airborne challenges.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Vehicle recovery.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Tree climbing.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Motocross lap times.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Forestry milestones.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Rock breaking milestones.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Crushing milestones.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Gravel screening.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Sand screening.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Hidden exploration challenges.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Hidden coffee viewpoint challenge.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Alternative mission outcomes.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Implement:,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Full world map.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,GPS navigation.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Waypoints.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Vehicle locations.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Discovered areas.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Fast travel.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Compact sandbox map.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Map editor.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Terrain sculpting.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Custom construction projects.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Import and export of validated community content.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Future multiplayer:,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Four-player cooperative gameplay.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Expand toward eight where feasible.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Shared vehicles.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Synchronized terrain.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Shared construction.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Directional audio.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Shared missions.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Compatible content synchronization.,Pending,No full achievement or multiplayer system.
+Consolidated specification,23,Maintain fully functional offline gameplay.,Pending,No full achievement or multiplayer system.
+Consolidated specification,24,24. MOBILE PERFORMANCE,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,The uploaded mobile screenshot displays 30 FPS on High.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Preserve performance while improving visual quality.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Graphics presets:,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Lite,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Low,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Medium,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,High,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Ultra,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Custom,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Implement:,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,"30, 45 and 60 FPS limits.",Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Dynamic resolution.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Render distance.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Texture quality.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Shadow quality.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Particle density.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Vegetation density.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Reflection quality.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Water quality.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Battery saver.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,GPU instancing.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Geometry batching.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Texture compression.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Object pooling.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Sleeping physics.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Shader precompilation.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Frame pacing.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Memory monitoring.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Reduce optional visual complexity on weaker devices.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,24,Preserve essential terrain and vehicle physics.,Partial section,CPU tests and resolution scaling. Android frame pacing unmeasured.
+Consolidated specification,25,25. MANDATORY DEVELOPMENT ORDER,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,PHASE 1 — IMMEDIATE PLAYABLE UPDATE,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Inspect and integrate all supplied source files.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Fix vehicle ground penetration.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Fix steering behaviour.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Rebuild excavator geometry.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Rebuild bucket and hydraulic linkage.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Improve granular dirt physics.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Integrate supplied sound engine.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Redesign mobile controls.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Improve graphics and color grading.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,PHASE 2 — WORLD ENGINE,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Chunk streaming.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Floating origin.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Regional saves.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Predictive loading.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Memory management.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,World expansion.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Biome generation.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,PHASE 3 — MACHINERY,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Complete supplied vehicle fleet.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Attachments.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Cargo transfer.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Trailers.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Processing machinery.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,PHASE 4 — ENVIRONMENT,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Water simulation.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Dynamic weather.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Seasons.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Forestry.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Mining.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Infrastructure.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,PHASE 5 — CAREER,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Missions.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Economy.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Achievements.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,On-foot exploration.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Garage.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Additional machinery.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,PHASE 6 — ADVANCED FEATURES,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Map editor.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Community content.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Multiplayer.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Android release preparation.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,25,Complete development using stable playable checkpoints.,Partial section,Phase 1 checkpoint. Later phases incomplete.
+Consolidated specification,26,26. MANDATORY TESTING,See test results,See Integration.md for test scope.
+Consolidated specification,26,Test:,See test results,See Integration.md for test scope.
+Consolidated specification,26,Ground contact on every machine.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Steering angles.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Suspension compression.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Uphill and downhill driving.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Excavator joint movement.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Bucket collision.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Partial and full bucket loads.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Loading a dump truck.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Soil volume and mass conservation.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Simultaneous hydraulic inputs.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Sound synchronization.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Attachment switching.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Vehicle switching.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Chunk transitions.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Long-distance travel.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Saving and reloading.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Terrain persistence.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Mobile touch controls.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Extended gameplay stability.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Memory consumption.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Rendering performance.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Provide matching before-and-after screenshots where possible.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Report measured results honestly.,See test results,See Integration.md for test scope.
+Consolidated specification,26,Do not claim untested features are working.,See test results,See Integration.md for test scope.
+Consolidated specification,27,27. FINAL DEVELOPMENT RULES,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Do not:,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Replace the 3D game with a 2D demonstration.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Ignore uploaded source files.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Add decorative nonfunctional buttons.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Fake physics.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Fake map distances.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Use spherical bucket soil.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Remove completed features.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Artificially inflate file size.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Hide major bugs.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Substitute a loading screen for unfinished gameplay.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Claim the entire roadmap is complete after partial work.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Keep a development checklist covering every feature in this prompt and the supplied PDF.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Maintain backups and modular source files.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,After each playable checkpoint deliver:,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,1. Updated playable mobile game.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,2. Complete source ZIP.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,3. Integration report for the six supplied files.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,4. Completed features.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,5. Remaining features.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,6. Known bugs.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,7. Actual testing results.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,8. Android APK when build tools are available.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Start implementing PHASE 1 immediately.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Do not respond with only an explanation or development plan.,Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,"The first update must visibly improve the excavator, bucket, hydraulics, vehicle movement, dirt particles, audio, mobile controls and graphics.",Constraint or delivery,See Integration.md and archive contents.
+Consolidated specification,27,Proceed using the existing project.,Constraint or delivery,See Integration.md and archive contents.
+Reference PDF,1,1. VEHICLES & HEAVY MACHINERY,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Vehicle / Machine Category Primary Function & Mechanics,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,"Crawler Dozer (Bulldozer) Earthmoving Pushes soil, clears brush, cuts ramps, and grades smooth roads using auto-leveling assisted by Grade Sticks.",Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,"Excavator Earthmoving Digs deep mining pits, cuts drainage trenches, breaks boulders, and loads haulers; supports 6 swappable attachments.",Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,"Large Wheel Loader Earthmoving Moves stockpiles, clears boulders, and loads processing hoppers; supports 3 swappable bucket attachments.",Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,"Articulated Hauler Transport Off-road dump truck that transports bulk loads of dirt, gravel, sand, rock, and ore across rough terrain.",Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,"Single Drum Roller Compaction Packs loose dirt and crushes gravel layers into firm, high- traction road surfaces.",Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,"Pickup Truck Light Transport Carries small tools/loads, tows light equipment, and completes canyon jump objectives.",Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Dirt Bike Scout / Stunt Fast terrain scouting and motocross racing with mid-air pitch control; $0 delivery/recovery and excluded from fleet cap.,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Hooklift Truck Heavy Transport Hauls specialized containers and modular equipment on the Valley map and in the Map Editor.,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Wheeled Crusher Processing Towable processing unit that crushes raw rock into sellable gravel.,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Screener Processing Separates mixed soil from rocks or gravel onto two distinct output conveyor belts.,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Track Feeder Processing Feeds sorted ore and aggregate materials directly into the Load-Out Hopper for cash payout.,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,"Forward Station Mobile Base Towable command trailer used to order, store, refuel, and dispatch vehicles on remote sites.",Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Vehicle / Machine Category Primary Function & Mechanics,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,1,Semi & Pin-Hitch Trailers Transport Add-on Heavy-duty haulage trailers for moving machinery and bulk loads across long distances.,Reference scope,Eight driveable units. Catalog includes unbuilt equipment.
+Reference PDF,2,"2. ATTACHMENTS, TOOLS & CONSUMABLES",Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Item Name Compatibility Gameplay Mechanic,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,"Standard Bucket Excavator General-purpose digging and loading of dirt, clay, sand, and loose aggregate.",Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,"Planing Bucket Excavator / Loader Wide, flat-edge bucket for grading slopes, finishing ditches, and scooping bulk stockpiles.",Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,"Rock Bucket Excavator / Loader Reinforced heavy-duty bucket built for scooping blasted stone, boulders, and heavy ore.",Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,"Large Bucket Wheel Loader High-capacity bucket for rapid stockpile transfer into screeners, feeders, and haulers.",Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Hydraulic Breaker Excavator Pneumatic hammer attachment that fractures solid rock faces and large boulders into manageable chunks.,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,"Rock Claw (Grapple) Excavator Mechanical pincer used to grip, lift, and load oversized boulders or clear felled logs.",Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Tiltrotator Excavator 360-degree rotating and tilting wrist coupler mounted between the excavator arm and bucket.,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Grade Sticks Placeable Tool Surveyor markers placed in the ground to guide the Crawler Dozer's auto-leveling blade along exact slopes.,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Tow Chains & Anchors Universal Vehicles Physical winch/chain links used to pull mired vehicles out of mud or drag heavy boulders.,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Creek Pipes (Culverts) Placeable Infra Snappable drainage pipes that connect together to form underground tunnels and divert flowing water.,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Rock Drill Hand / Field Tool Drills anchor holes into massive boulders so tow chains can be attached.,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,2,Blasting Explosives Consumable Tool Placeable charges that detonate solid rock walls into thousands of tons of haulable rubble.,Reference scope,"Six bucket selections and existing blade, ripper and winch."
+Reference PDF,3,3. MINEABLE MATERIALS & ECONOMY,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Material Sell Value Source & Processing Notes,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Azurite $600 / ton High-value mineral deposit found in remote upland/northwest zones; top revenue earner.,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Quartz $550 / ton Hard crystalline mineral requiring hydraulic breaking or blasting before transport.,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Material Sell Value Source & Processing Notes,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Ironstone $200 / ton Mid-tier metallic ore mined from quarry veins and fed into the Load-Out Hopper.,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Rock $50 / ton Obtained via blasting or breaking; can be sold raw or crushed into gravel.,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Gravel $40 / ton Produced by feeding rock through the Wheeled Crusher or Screener; also used for road paving.,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,Sand $30 / ton Excavated from beach and river-bank deposits; required for specific delivery contracts.,Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,3,"Dirt & Clay $10 / ton Abundant surface topsoil and subsoil; used primarily for earthworks, ramps, and fill.",Reference scope,Material estimates only. No sales or mining chain.
+Reference PDF,4,"4. MAPS, FACILITIES & MISSION STRUCTURE",Reference scope,Pine Cut mission only.
+Reference PDF,4,"• MAPS Two Playable Environments: Valley (full-scale open-world campaign map with Swamp, Beach,",Reference scope,Pine Cut mission only.
+Reference PDF,4,"Canyon, Rivers, and Quarries) and Flower Hill (compact sandbox/demo map).",Reference scope,Pine Cut mission only.
+Reference PDF,4,"• FACILITIES Core World Structures: Load-Out Hopper (weighs and pays out dumped resources), Detailing",Reference scope,Pine Cut mission only.
+Reference PDF,4,"Shop (RGB paint customization for machinery), Forward Operating Base (FOB) (fleet spawning, refueling, and",Reference scope,Pine Cut mission only.
+Reference PDF,4,"storage), and Hidden Starter Loot (abandoned vehicles/attachments to rescue and claim).",Reference scope,Pine Cut mission only.
+Reference PDF,4,• MISSIONS 8 Non-Linear Valley Objectives:,Reference scope,Pine Cut mission only.
+Reference PDF,4,◦ Excavator: Locate and pull a mired excavator out of deep swamp mud.,Reference scope,Pine Cut mission only.
+Reference PDF,4,◦ Swamp: Dig drainage channels and install connected creek pipes to drain flooded terrain.,Reference scope,Pine Cut mission only.
+Reference PDF,4,◦ The Gap: Build approach ramps and jump a canyon gap using the Pickup Truck.,Reference scope,Pine Cut mission only.
+Reference PDF,4,"◦ 5 Additional Contracts: Rock crushing quota, bulk sand delivery, ironstone/azurite ore mining, quartz",Reference scope,Pine Cut mission only.
+Reference PDF,4,"breaking, and hauling a giant boulder uphill.",Reference scope,Pine Cut mission only.
+Reference PDF,4,• FLEET Multi-Machine Management: Supports up to 20 active machines/trailers per site (allowing duplicates,Reference scope,Pine Cut mission only.
+Reference PDF,4,"of any vehicle), with delivery fees scaling from $200 to $1,000.",Reference scope,Pine Cut mission only.
+Reference PDF,5,"5. PHYSICS, PLAYER ACTIONS & ENVIRONMENT SYSTEMS",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"• TERRAIN Real-Time Voxel/Heightmap Deformation: Every scoop, blade push, and wheel pass permanently",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,deforms terrain; wet soil turns into low-traction mud while roller compaction hardens roadbeds.,Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"• HYDROLOGY Dynamic Water & Drainage Simulation: Surface water flows along terrain gradients, pooling in",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"low depressions unless diverted by ditches, crowned roads, or connected culverts.",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"• VEHICLES Mechanical & Interior Simulation: Exhaust smoke particles, overloaded hydraulic hiss audio,",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"flexible crawler tracks over rocks, first-person cab view with working tilt monitors, dashboard switches, and",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,windshield wipers (clears spray paint).,Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"• PLAYER On-Foot & Stunt Mechanics: Exit any cab to walk, place tools, climb to the top of trees, or sit and",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"drink coffee; perform wheelies, stoppies, and flips on the Dirt Bike.",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"• FORESTRY Destructible Foliage: Knock down and clear trees across the map using dozers, excavators, or",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,explosives.,Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"• SEASONS Weather, Day/Night & Seasons: Switch between seasons (such as Fall orange foliage and",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,"matching character outfits), toggle day/night cycles, use working headlights, and test winter snow physics",Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,5,(Snow Groomer & Snowmobile).,Reference scope,"Heightfield and compaction. Local wet slumping, no full fluid interaction."
+Reference PDF,6,"6. MULTIPLAYER, MODDING & CONTROLS",Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,• CO-OP Online Multiplayer: 4-player online co-op (expanding to 8-player in the Winter branch) with,Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,"synchronized terrain deformation, directional audio, and automatic mod syncing for joining clients.",Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,"• EDITOR In-Game Map Editor & Steam Workshop: Sculpt custom terrain, place infrastructure, build",Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,"motocross tracks, publish custom worlds, and import community-made vehicles/attachments without disabling",Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,achievements.,Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,"• CONTROLS Sim-Rig & Assist Support: Native support for dual joysticks, flight sticks, gamepads, and racing",Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,"wheels (e.g., Logitech G29, Saitek Heavy Equipment); includes hydraulic speed/force sliders, excavator anti-tip",Reference scope,No full achievement or multiplayer system.
+Reference PDF,6,"assists, chase-camera lock toggle, scalable HUD, and photo mode.",Reference scope,No full achievement or multiplayer system.
+Reference PDF,7,7. COMPLETE ACHIEVEMENT LIST (18 TOTAL),Pending,No full achievement or multiplayer system.
+Reference PDF,7,Achievement Title Type Unlock Requirement,Pending,No full achievement or multiplayer system.
+Reference PDF,7,Big air Standard Keep any vehicle airborne for at least 3 consecutive seconds.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,Back on its feet Standard Use another machine or tool to push a rolled vehicle back onto its wheels.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,Up The Tree Standard Climb on foot all the way to the top of a tree.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,Motocross Standard Complete a full lap of the motocross course in under 60 seconds.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,Lumberjack Standard Fell 100 trees across the map.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,"Clear-cutter Standard Fell 1,000 trees across the map.",Pending,No full achievement or multiplayer system.
+Reference PDF,7,Leveled the entire map Standard Fell every single tree on the map.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,"Blaster Standard Blast 1,000 tons of rock using explosives.",Pending,No full achievement or multiplayer system.
+Reference PDF,7,"Demolition expert Standard Blast 10,000 tons of rock using explosives.",Pending,No full achievement or multiplayer system.
+Reference PDF,7,Rock crusher Standard Crush 100 tons of rock into gravel.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,"Gravel mill Standard Crush 1,000 tons of rock into gravel.",Pending,No full achievement or multiplayer system.
+Reference PDF,7,Gravel sorter Standard Screen 100 tons of gravel.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,"Gravel baron Standard Screen 1,000 tons of gravel.",Pending,No full achievement or multiplayer system.
+Reference PDF,7,Sand sifter Standard Screen 100 tons of sand.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,"Sand baron Standard Screen 1,000 tons of sand.",Pending,No full achievement or multiplayer system.
+Reference PDF,7,Fell off the map Hidden Drive a vehicle or walk on foot beyond the outer boundary of the map.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,Achievement Title Type Unlock Requirement,Pending,No full achievement or multiplayer system.
+Reference PDF,7,Coffee with a view Hidden Sit and drink coffee for 3 minutes atop the northwest hill near the Valley Azurite deposit.,Pending,No full achievement or multiplayer system.
+Reference PDF,7,"Alas, it wasn't meant to be Hidden Destroy the giant mission boulder with explosives instead of hauling it uphill.",Pending,No full achievement or multiplayer system.

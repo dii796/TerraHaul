@@ -1,0 +1,497 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>TerraHaul 11.1</title>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      :root {
+        --dark: #131b1eee;
+        --y: #ffbe29;
+        --b: clamp(42px, 8.8vh, 64px);
+        --pad: clamp(98px, 25vh, 178px);
+      }
+      body,
+      html {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #161b1d;
+        color: white;
+        font:
+          600 clamp(12px, 2.3vh, 17px) system-ui,
+          sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #ui,
+      #sheet,
+      #rotate {
+        position: fixed;
+        inset: 0;
+      }
+      #ui {
+        pointer-events: none;
+        left: max(3vw, env(safe-area-inset-left));
+        right: max(3vw, env(safe-area-inset-right));
+        top: max(3vh, env(safe-area-inset-top));
+        bottom: max(3vh, env(safe-area-inset-bottom));
+      }
+      button,
+      .card,
+      article {
+        font: inherit;
+        color: white;
+        background: var(--dark);
+        border: 1px solid #ffffff30;
+        border-radius: 12px;
+        box-shadow: 0 3px 8px #14212623;
+        padding: 0 0.85em;
+      }
+      button {
+        min-height: var(--b);
+        min-width: var(--b);
+        pointer-events: auto;
+        cursor: pointer;
+      }
+      button:active,
+      button.held,
+      .hot {
+        background: var(--y);
+        color: #141918;
+      }
+      .row {
+        display: flex;
+        gap: clamp(4px, 1vh, 9px);
+        align-items: center;
+      }
+      #nav {
+        position: absolute;
+        top: 0;
+        right: 0;
+      }
+      #nav button {
+        font-size: 0.91em;
+      }
+      #job {
+        padding: 0.7em 1em;
+        width: min(41vw, 420px);
+        border-left: 4px solid var(--y);
+      }
+      small {
+        color: var(--y);
+        font-size: 0.79em;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      #hint {
+        margin: 0.28em 0;
+      }
+      #track {
+        height: 3px;
+        background: #ffffff30;
+      }
+      #bar {
+        background: var(--y);
+        height: 100%;
+      }
+      .stick {
+        pointer-events: auto;
+        width: var(--pad);
+        height: var(--pad);
+        border-radius: 50%;
+        background: radial-gradient(circle, #18202280, #182022ba);
+        border: 2px solid #ffffff8c;
+        position: absolute;
+        bottom: 6%;
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 0 0 5px #ffffff13;
+      }
+      .stick:before,
+      .stick:after {
+        content: "";
+        width: 84%;
+        height: 1px;
+        background: #ffffff45;
+        position: absolute;
+      }
+      .stick:after {
+        transform: rotate(90deg);
+      }
+      .knob {
+        z-index: 2;
+        width: 42%;
+        height: 42%;
+        border-radius: 50%;
+        background: radial-gradient(at 40% 30%, #555d5f, #202629);
+        border: 2px solid #ffbf3e;
+        box-shadow: 0 5px 10px #0006;
+      }
+      .stick span {
+        position: absolute;
+        font-weight: 800;
+        font-size: 0.82em;
+        text-shadow: 0 1px 2px black;
+      }
+      .up {
+        top: 6%;
+      }
+      .down {
+        bottom: 6%;
+      }
+      .west {
+        left: 4%;
+      }
+      .east {
+        right: 4%;
+      }
+      #drive {
+        left: 4%;
+      }
+      #hyd {
+        right: 5%;
+        bottom: calc(6% + var(--b) + 1.6vh);
+      }
+      #pedals {
+        position: absolute;
+        right: 3%;
+        bottom: 5%;
+      }
+      #pedals button {
+        width: calc(var(--pad) * 0.85);
+        height: calc(var(--b) * 1.06);
+      }
+      #gear {
+        position: absolute;
+        bottom: 6%;
+        left: calc(5% + var(--pad));
+        display: grid;
+        gap: 5px;
+      }
+      #ops {
+        position: absolute;
+        bottom: 5%;
+        right: calc(6% + var(--pad));
+        bottom: calc(6% + var(--b) + 1.6vh);
+        display: grid;
+        gap: 6px;
+      }
+      #ops button {
+        font-size: 0.92em;
+      }
+      #data {
+        position: absolute;
+        bottom: 2%;
+        left: 49%;
+        transform: translateX(-50%);
+        padding: 0.65em 0.9em;
+        text-align: center;
+        white-space: nowrap;
+      }
+      #load {
+        font-size: 1.15em;
+      }
+      #speed {
+        color: var(--y);
+      }
+      #fps {
+        display: block;
+        margin-top: 0.4em;
+        font-size: 0.76em;
+        text-shadow: 0 1px 3px #000;
+      }
+      #mark {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        background: var(--dark);
+        padding: 0.45em 0.8em;
+        border-radius: 6px;
+        font-size: 0.86em;
+      }
+      #sheet,
+      #rotate {
+        display: grid;
+        place-items: center;
+        background: #090f14a8;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      article {
+        width: min(530px, 90vw);
+        padding: 1.4em;
+        max-height: 96vh;
+      }
+      h2 {
+        margin: 0 0 0.4em;
+        font-size: 1.5em;
+      }
+      p {
+        line-height: 1.45;
+        color: #dfe4e6;
+      }
+      #settings {
+        margin: 1em 0;
+      }
+      select {
+        background: #293238;
+        color: white;
+        padding: 0.6em;
+        border-radius: 6px;
+        font: inherit;
+      }
+      input {
+        width: 24%;
+      }
+      #rotate {
+        display: none;
+        text-align: center;
+        background: var(--dark);
+      }
+      @media (orientation: portrait) {
+        #rotate {
+          display: grid;
+        }
+      }
+      @media (max-height: 340px), (max-width: 660px) {
+        :root {
+          --b: 37px;
+          --pad: 86px;
+        }
+        body {
+          font-size: 11px;
+        }
+        button {
+          padding: 0 0.53em;
+        }
+        #drive {
+          left: 2%;
+        }
+        #hyd {
+          right: 3%;
+        }
+        #data {
+          font-size: 0.89em;
+        }
+        #job {
+          width: 43vw;
+        }
+        article {
+          padding: 1em;
+        }
+      }
+
+      #mix {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 18px;
+      }
+      #mix label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #mix input {
+        width: 57%;
+        accent-color: var(--y);
+      }
+      #settings {
+        margin: 0.55em 0;
+      }
+      #zoom {
+        width: 16%;
+      }
+      #settings button {
+        padding: 0 0.45em;
+      }
+      #gear button,
+      #ops button {
+        min-height: calc(var(--b) * 0.95);
+      }
+      @media (max-height: 440px) {
+        article {
+          padding: 0.8em;
+        }
+        article p {
+          margin: 0.3em 0;
+          font-size: 11px;
+        }
+        #mix input {
+          height: 15px;
+        }
+        h2 {
+          font-size: 1.12em;
+        }
+        #sheet article button {
+          min-height: 33px;
+        }
+      }
+      @media (max-height: 325px) {
+        article p {
+          display: none;
+        }
+        #ops {
+          right: calc(6% + var(--pad));
+        }
+      }
+    :root{--b:clamp(38px,7vh,54px);--pad:clamp(90px,21vh,148px)}
+#nav button,.card,#ops button,#gear button{font-size:.88em}
+#home,#boot,#panel{position:fixed;inset:0;display:grid;align-items:center}
+#home{padding-left:6vw;background:linear-gradient(90deg,#0c1419f7,#11181dba 28%,transparent 65%);pointer-events:none}
+#home section{width:min(34vw,390px)}
+#home button{width:100%;margin:.24em 0;border-radius:7px;letter-spacing:.04em}
+#home .hot{text-align:left;font-weight:900;padding-left:1.45em;min-height:calc(var(--b)*1.25)}
+#home small{letter-spacing:.19em}
+#home p{font-size:.76em;letter-spacing:.18em;margin:0 0 5vh;color:#ced3d6}
+h1,#boot strong{font:italic 1000 min(6.7vw,11vh) Arial;letter-spacing:-.085em;margin:.14em 0 .07em;text-shadow:1px 3px #4b555b}
+h1 span,#boot span{color:var(--y);text-shadow:1px 3px #86560b}
+#panel,#boot{background:#10181edb;place-items:center}
+#boot{z-index:5;background:linear-gradient(130deg,#33393b,#111519);text-align:center}
+progress{accent-color:var(--y);width:100%;height:8px;margin:1em 0}
+#panel{z-index:4}article{overflow:auto;touch-action:pan-y;max-height:92vh}
+#fields,#fields label,#fields div,#sheet p{touch-action:pan-y}
+#fields label{display:flex;align-items:center;justify-content:space-between;min-height:36px;margin-bottom:4px}
+#fields input{width:49%;accent-color:var(--y)}#fields input[type=checkbox]{width:22px;height:22px}
+#fields button{margin:3px}
+#done{margin-top:8px}
+#quickMenu{position:absolute;top:calc(var(--b) + 6px);right:0;display:grid;grid-template-columns:repeat(3,auto);gap:4px}
+#ui.mirror{transform:scaleX(-1)}#ui.mirror>*{transform:scaleX(-1)}#ui.mirror #data{transform:translateX(-50%) scaleX(-1)}
+#drive.wheel{border:7px solid #25292c;outline:2px solid #bfc5c6}
+#drive.wheel .knob{width:96%;height:12%;border-radius:5px}
+#drive.arrows{background:none;border:none;box-shadow:none}
+#drive.arrows>*:not(.east,.west),#drive.arrows:before,#drive.arrows:after{display:none}
+#drive.arrows span:is(.west,.east){background:var(--dark);font-size:2em;padding:.24em .37em;border-radius:10px}
+#panel article{width:min(550px,90vw)}#nav{gap:4px}#nav button{padding:0 .65em}
+#rotate{z-index:7}
+#data{font-size:.8em}
+.unit{width:46%;font-size:.87em!important;text-align:left;padding:9px!important}#nav{gap:3px}#nav button{padding:0 .48em}#quickMenu{max-height:55vh;overflow:auto;z-index:3;pointer-events:auto}#quickMenu button{font-size:.83em}#garage{position:fixed;top:8%;left:3%;width:min(36vw,365px);padding:1em;background:#141b1ef1;border-left:4px solid var(--y);border-radius:10px}#garage .row{margin:.5em 0}#garage button{font-size:.88em;padding:0 .67em}#garage p{font-size:.87em;line-height:1.6}#garage h2{margin-top:.3em}.unit svg{float:left;width:28%;margin-right:5%}#boot{pointer-events:auto}
+@media(max-height:400px){#garage{top:3%;padding:.65em}#garage h2{font-size:1.15em}#garage .row{margin:3px 0}#garage button{min-height:34px}#garage p{margin:.4em 0}} #ui.digging #hyd,#ui.digging #ops{bottom:6%}
+#ui.digging #pedals,#ui.digging #gears{display:none}
+#ui.digging #swap{background:#edb438;color:#171a1d}
+#ui #job{width:clamp(182px,29vw,330px);font-size:.82em;padding:.68em 1em;background:#101c22db;border-radius:9px}
+#ui #data{background:#101c22dc;border-radius:10px;font-size:.84em;padding:.55em 1em}
+#ui #load{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#ui .stick{background:radial-gradient(circle,#10202788 34%,#15202565 35%,#0e1b22aa 72%);border:1px solid #fff8;box-shadow:inset 0 0 0 5px #ffffff12}
+#ui .knob{background:radial-gradient(circle at 35% 25%,#67747a,#263137 68%);border:2px solid #ffc04e}
+#ui #nav button,#ui #ops button,#ui #gear button{border-radius:11px;min-height:40px}
+#ui #nav button{font-size:.79em}
+#ui #speed{color:#ffcc67}
+#ui #data{pointer-events:auto;cursor:pointer;padding-left:2.3em}
+#data svg{position:absolute;left:.6em;top:calc(50% - 8px)}
+#hydMeter{height:3px;background:#ffffff30;margin-top:4px}#pumpBar{display:block;background:#ffc043;height:100%}
+#wheel{position:absolute;left:50%;top:50%;z-index:15;transform:translate(-50%,-50%);width:min(86vh,410px);aspect-ratio:1;border-radius:100%;background:radial-gradient(circle,#0e1a21bb 25%,#354047dc 26%,#111b21f0 27%,#152026ed 56%,#daa541 57%,#1a2830dc 58%);pointer-events:auto}
+#wheel button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:0 3px;width:min(18vh,82px);height:clamp(40px,12vh,52px);font-size:clamp(11px,2.9vh,15px);border-radius:22px}
+
+/* Game surfaces take gestures; menus scroll natively. */
+canvas,#ui,#ui *,#wheel,#wheel *{touch-action:none}
+#home,#home *,#garage,#garage *,#panel,#panel *,#sheet,#sheet *,#ui #quickMenu,#ui #quickMenu *{touch-action:pan-y}
+#home section,#garage section,#panel article,#sheet>*{max-height:calc(100vh - 16px);overflow-y:auto;overscroll-behavior:contain;min-height:0;pointer-events:auto;scrollbar-width:thin;scrollbar-color:var(--y) #ffffff22}
+#garage section{max-height:calc(94vh - 2em)}
+#panel article>h2,#sheet h2,#garage h2{position:sticky;top:0;background:#141b1e;z-index:2}
+#panel #done{position:sticky;bottom:0;z-index:2}
+</style>
+  </head>
+  <body>
+    <div id="ui" hidden><div id="wheel" hidden></div><div id="quickMenu" hidden></div><button id="doneEdit" hidden style="position:absolute;top:33%;left:40%">Save layout</button>
+      <div id="job" class="card">
+        <small id="title"></small>
+        <div id="hint"></div>
+        <div id="track"><div id="bar"></div></div>
+      </div>
+      <span id="fps"></span>
+      <div id="mark"></div>
+      <div id="nav" class="row">
+        <button id="fleet">Fleet</button><button id="cam" aria-label="Camera"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7H7L9 4H15L17 7H21V20H3ZM16 13A4 4 0 1 0 8 13A4 4 0 1 0 16 13"/></svg></button><button id="quick">More</button><button id="config">⚙</button
+        ><button id="reset" aria-label="Reset"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4V10H10M4 10A8 8 0 1 1 6 18"/></svg></button><button id="pause" aria-label="Ⅱ"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5V19M16 5V19"/></svg></button>
+      </div>
+      <div class="stick" id="drive">
+        <span class="up">FWD</span><span class="down">REV</span
+        ><span class="west">‹</span><span class="east">›</span>
+        <div class="knob"></div>
+      </div>
+      <div id="gear">
+        <button id="horn">Horn</button><button id="gears">D</button
+        ><button id="swap">Blade</button>
+      </div>
+      <div id="data" class="card">
+        <div id="load"></div>
+        <span id="speed"></span><div id="hydMeter"><i id="pumpBar"></i></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffd577" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-dasharray="5 2"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="stick" id="hyd">
+        <span class="up">LIFT</span><span class="down">LOWER</span
+        ><span class="west">↶</span><span class="east">↷</span>
+        <div class="knob"></div>
+      </div>
+      <div id="ops">
+        <button id="press">Press</button><button id="cut">Lower</button
+        ><button id="dump">Dump</button>
+      </div>
+      <div id="pedals" class="row">
+        <button id="brake">Brake</button
+        ><button class="hot" id="gas">Drive</button>
+      </div>
+    </div>
+    <div id="home">
+ <section><small>▰▰▰　 PINE CUT　 /　 SITE 01</small><h1>TERRA<span>HAUL</span></h1><p id="sub">EARTHMOVING SIMULATOR　 /　 V11.1</p>
+ <button id="play" class="hot">Continue</button>
+ <div class="row"><button id="new">New job</button><button id="free">Free roam</button></div>
+ <div class="row"><button id="yard">Garage</button><button id="setup">Controls</button><button id="prefs">Settings</button></div>
+ </section>
+</div>
+<div id="garage" hidden><section><small>DEPOT　 /　 INSPECTION</small><h2 id="model"></h2><p id="info"></p>
+<div class="row"><button id="prev">‹</button><button id="next">›</button><button id="color">Paint</button></div>
+<div class="row"><button id="testEngine">Engine</button><button id="inspect">Inspect</button></div>
+<div class="row"><button id="testDrive" class="hot">Drive</button><button id="leaveGarage">Home</button></div></section></div><div id="boot"><div><strong>TERRA<span>HAUL</span></strong><br><progress id="progress" max="3" value="0"></progress><div id="stage">Loading site</div></div></div>
+<div id="panel" hidden><article><h2 id="label"></h2><div id="fields"></div><button id="done" class="hot">Done</button></article></div>
+<div id="sheet" hidden>
+      <article>
+        <small>TERRAHAUL　 /　 11.1　 •　 PINE CUT</small>
+        <h2 id="heading">Paused</h2>
+        <p>
+          Lower a level bucket to compact. Point teeth down to cut.
+          Reverse with the blade down to spread soil.
+        </p>
+        <div id="mix"></div><div class="row" style="justify-content:center;gap:12px;font-size:.9em"><label><input id="musicToggle" type="checkbox"> Music</label><select aria-label="Music track" id="trackChoice"><option>Auto</option><option value="0">First shift</option><option value="1">Workshop</option><option value="2">Ridgeline</option></select><input id="trackVolume" aria-label="Music volume" type="range" style="width:23%"></div>
+        <div id="settings" class="row">
+          <select id="preset">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Ultra</option>
+          </select>
+          <button id="lights">Lights</button>Zoom
+          <input type="range" id="zoom" min="75" max="160" />
+          <button id="full">Fullscreen</button>
+        </div>
+        <div class="row">
+          <button id="resume" class="hot">Resume</button
+          ><button id="mainMenu">Home</button><button id="again">Restart job</button><span id="saved"></span>
+        </div>
+      </article>
+    </div>
+    <div id="rotate">
+      <div>
+        Rotate your phone to landscape<br /><br /><button id="rotateBtn">
+          Fullscreen
+        </button>
+      </div>
+    </div>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dirt Town - Complete Playable HTML5 Prototype (Terrain + Vehicles + Audio)</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #181a1d;
+      color: #f0f2f5;
+      margin: 0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { color: #ff8c24; margin: 0 0 6px 0; font-size: 1.35rem; }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    button, select {
+      background: #2c3036;
+      color: #fff;
+      border: 1px solid #4a505a;
+      padding: 7px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    button:hover { background: #e07a16; }
+    canvas { border: 2px solid #4a505a; background: #111; }
+    .hud {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #c8cfd8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Dirt Town — Complete Playable HTML5 Engine Demo</h1>
+  <div class="bar">
+    <label>Switch Machine:
+      <select id="vehicleSelect" onchange="switchVehicle(this.value)">
+        <option value="dozer">Crawler Dozer (Auto-Blade Push)</option>
+        <option value="excavator">Excavator (Dig &amp; Swing Boom)</option>
+        <option value="wheel_loader">Large Wheel Loader</option>
+        <option value="roller">Single Drum Roller (Compactor)</option>
+        <option value="hauler">Articulated Hauler</option>
+        <option value="pickup">Pickup Truck 4x4</option>
+        <option value="dirt_bike">Dirt Bike</option>
+      </select>
+    </label>
+    <button onclick="activeVehicle.bladeActive = !activeVehicle.bladeActive">Toggle Dozer Blade</button>
+    <button onclick="terrain.placeCulvert(activeVehicle.x, activeVehicle.y)">Lay Creek Pipe Here</button>
+    <button onclick="terrain.blastRock(activeVehicle.x + 40, activeVehicle.y, 5.5, sfx)">Blast Rock Ahead</button>
+    <button onclick="sellCargo()">Dump at Load-Out ($)</button>
+  </div>
+
+  <canvas id="gameCanvas" width="960" height="600"></canvas>
+  <div class="hud" id="hudText">
+    Controls: <b>W/S or Up/Down</b> = Drive | <b>A/D or Left/Right</b> = Steer | <b>Q/E</b> = Swing Excavator Boom | <b>R/F</b> = Extend Boom | <b>Space</b> = Dig | <b>Shift</b> = Dump
+  </div>
+
+  <script src="dirt_town_audio(1).js"></script>
+  <script src="dirt_town_terrain_physics.js"></script>
+  <script src="dirt_town_vehicles.js"></script>
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const sfx = new DirtTownAudioEngine();
+    const terrain = new DirtTownTerrainPhysics(120, 75, 8);
+    terrain.generateValleyMap();
+
+    let cash = 10000;
+    let activeVehicle = new DirtTownVehicle('dozer', 320, 260, 0);
+    const keys = {};
+
+    window.addEventListener('keydown', e => {
+      keys[e.code] = true;
+      if (!activeVehicle.engineRunning) {
+        sfx.init();
+        sfx.startEngine(activeVehicle.instanceId, activeVehicle.spec.audioType);
+        activeVehicle.engineRunning = true;
+      }
+    });
+    window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+    function switchVehicle(type) {
+      if (activeVehicle.engineRunning) {
+        sfx.stopEngine(activeVehicle.instanceId);
+      }
+      const { x, y, angle } = activeVehicle;
+      activeVehicle = new DirtTownVehicle(type, x, y, angle);
+      sfx.init();
+      sfx.startEngine(activeVehicle.instanceId, activeVehicle.spec.audioType);
+      activeVehicle.engineRunning = true;
+    }
+
+    function sellCargo() {
+      if (activeVehicle.cargoLoad > 0.1) {
+        const earned = Math.round(activeVehicle.cargoLoad * 40);
+        cash += earned;
+        activeVehicle.cargoLoad = 0;
+        sfx.play('payout');
+      }
+    }
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const input = {
+        throttle: (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 1 : 0),
+        steer: (keys['KeyD'] || keys['ArrowRight'] ? 1 : 0) - (keys['KeyA'] || keys['ArrowLeft'] ? 1 : 0),
+        swing: (keys['KeyE'] ? 1 : 0) - (keys['KeyQ'] ? 1 : 0),
+        reach: (keys['KeyR'] ? 1 : 0) - (keys['KeyF'] ? 1 : 0),
+        actionDig: !!keys['Space'],
+        actionDump: !!(keys['ShiftLeft'] || keys['ShiftRight'])
+      };
+
+      activeVehicle.update(dt, input, terrain, sfx);
+      terrain.step(dt);
+
+      // Render Terrain
+      const cs = terrain.cellSize;
+      for (let y = 0; y < terrain.rows; y++) {
+        for (let x = 0; x < terrain.cols; x++) {
+          const i = terrain.idx(x, y);
+          const h = terrain.getGroundHeight(x, y);
+          const comp = terrain.compaction[i];
+          const water = terrain.water[i];
+
+          const shade = Math.max(40, Math.min(220, Math.floor(85 + h * 11)));
+          let r = Math.floor(shade * (1.05 - comp * 0.25));
+          let g = Math.floor(shade * (0.78 - comp * 0.1));
+          let b = Math.floor(shade * (0.48 + comp * 0.35));
+
+          if (terrain.dirt[i] < 0.35 && terrain.rock[i] > 0.5) {
+            r = shade; g = shade; b = Math.min(255, shade + 12);
+          }
+          if (water > 0.08) {
+            const alpha = Math.min(0.85, water * 0.55);
+            r = Math.floor(r * (1 - alpha) + 30 * alpha);
+            g = Math.floor(g * (1 - alpha) + 115 * alpha);
+            b = Math.floor(b * (1 - alpha) + 190 * alpha);
+          }
+          ctx.fillStyle = `rgb(${r},${g},${b})`;
+          ctx.fillRect(x * cs, y * cs, cs, cs);
+
+          if (terrain.culverts[i]) {
+            ctx.fillStyle = '#d0d7de';
+            ctx.fillRect(x * cs + 2, y * cs + 2, cs - 4, cs - 4);
+          }
+        }
+      }
+
+      // Render Vehicle
+      activeVehicle.render(ctx);
+
+      const surface = terrain.getSurfaceStateAt(activeVehicle.x, activeVehicle.y);
+      document.getElementById('hudText').innerHTML =
+        `<b>Machine:</b> ${activeVehicle.spec.name} | <b>Cash:</b> $${cash.toLocaleString()} | ` +
+        `<b>Load:</b> ${activeVehicle.cargoLoad.toFixed(1)}/${activeVehicle.maxCapacity.toFixed(1)}t | ` +
+        `<b>Traction:</b> ${Math.round(surface.traction * 100)}% ${surface.isMud ? '(MUD!)' : ''} | ` +
+        `Controls: <b>WASD</b> Drive, <b>Q/E/R/F</b> Boom, <b>Space</b> Dig, <b>Shift</b> Dump`;
+
+      requestAnimationFrame(loop);
+    }
+
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
